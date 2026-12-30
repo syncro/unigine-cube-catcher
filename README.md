@@ -24,7 +24,7 @@ needed.
 1. Install the [UNIGINE SDK Browser](https://unigine.com/get-unigine/), sign in and install SDK 2.22.0.2. The free Community
    edition is enough.
 2. In the SDK Browser create a C++ project: *Templates*, choose the empty C++ template, *Create Project*, set *Precision* to
-   *Double*. The game takes the engine, the ground and the light from it and does not change its files, except for the engine's
+   *Double*. There is no C++ to write or compile, the game is all Java. It takes the engine, the ground and the light from it and does not change its files, except for the engine's
    own caches and settings.
 3. Keep the SDK Browser running and signed in while you play: the project contains a development build of the engine, which
    checks the license through it. Release builds of the engine do not need it.
