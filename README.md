@@ -52,3 +52,7 @@ UNIGINE_SDK=/path/to/unigine/project ./gradlew run
 - **"Failed to connect to SDK Browser"**: start the SDK Browser, sign in, and run the game again.
 - **`libUnigine_double_x64.so` not found**: the UNIGINE project was created with single precision.
 - **Slow on a laptop GPU**: use a smaller window, for example `--args="-main_window_size 960 540"`.
+
+## License
+
+[MIT](LICENSE). It covers this project only, not UNIGINE itself, which has its own [license](https://unigine.com/en/company/legal/).
