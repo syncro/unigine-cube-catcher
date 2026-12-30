@@ -1,0 +1,30 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    maven { url = 'https://syncro.github.io/unigine-java/' }
+}
+
+dependencies {
+    implementation 'io.github.syncro:unigine-java:0.1.0'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+application { mainClass = 'io.github.syncro.cubecatcher.CubeCatcher' }
+
+// The UNIGINE project directory: -PunigineSdk=..., gradle.properties or $UNIGINE_SDK
+def sdk = providers.gradleProperty('unigineSdk').orElse(providers.environmentVariable('UNIGINE_SDK'))
+
+run {
+    doFirst {
+        if (!sdk.present) throw new GradleException('Set unigineSdk or UNIGINE_SDK to a UNIGINE project directory, see README.md')
+    }
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+    systemProperty 'unigine.bin', sdk.getOrElse('') + '/bin'
+    systemProperty 'unigine.data', sdk.getOrElse('') + '/data'
+    systemProperties System.properties.subMap(['autoplay', 'seconds', 'world'])
+}
