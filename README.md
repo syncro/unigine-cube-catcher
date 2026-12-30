@@ -21,7 +21,7 @@ The game pauses while its window is not focused.
 Needs Linux x86-64, a GPU with Vulkan 1.3, and Java 17 or newer to start Gradle. Gradle downloads JDK 25 for the game if
 needed.
 
-1. Install the [UNIGINE SDK Browser](https://unigine.com/get-unigine/), sign in and install SDK 2.22. The free Community
+1. Install the [UNIGINE SDK Browser](https://unigine.com/get-unigine/), sign in and install SDK 2.22.0.2. The free Community
    edition is enough.
 2. In the SDK Browser create a C++ project: *Templates*, choose the empty C++ template, *Create Project*, set *Precision* to
    *Double*. The game takes the engine, the ground and the light from it and does not change its files, except for the engine's
@@ -51,6 +51,8 @@ UNIGINE_SDK=/path/to/unigine/project ./gradlew run
 
 - **"Failed to connect to SDK Browser"**: start the SDK Browser, sign in, and run the game again.
 - **`libUnigine_double_x64.so` not found**: the UNIGINE project was created with single precision.
+- **"These bindings are for UNIGINE SDK 2.22.0.2"**: the UNIGINE project uses another SDK release. Upgrade it in the SDK
+  Browser or create a new one.
 - **Slow on a laptop GPU**: use a smaller window, for example `--args="-main_window_size 960 540"`.
 
 ## License
