@@ -34,12 +34,12 @@ needed.
 ```bash
 git clone https://github.com/syncro/unigine-cube-catcher.git
 cd unigine-cube-catcher
-UNIGINE_SDK=/path/to/unigine/project ./gradlew run
+UNIGINE_SDK_BROWSER_PROJECT=/path/to/unigine/project ./gradlew run
 ```
 
 The first start can take a few minutes on a slow computer: Gradle downloads what it needs and the engine compiles its shaders.
 
-`unigineSdk=/path/to/unigine/project` in `gradle.properties` works too. The project directory is the one with `bin/` and
+`unigineSdkBrowserProject=/path/to/unigine/project` in `gradle.properties` works too. The project directory is the one with `bin/` and
 `data/`.
 
 ## Options

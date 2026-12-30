@@ -16,12 +16,12 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 application { mainClass = 'io.github.syncro.cubecatcher.CubeCatcher' }
 
-// The UNIGINE project directory: -PunigineSdk=..., gradle.properties or $UNIGINE_SDK
-def sdk = providers.gradleProperty('unigineSdk').orElse(providers.environmentVariable('UNIGINE_SDK'))
+// The UNIGINE project directory: -PunigineSdkBrowserProject=..., gradle.properties or $UNIGINE_SDK_BROWSER_PROJECT
+def sdk = providers.gradleProperty('unigineSdkBrowserProject').orElse(providers.environmentVariable('UNIGINE_SDK_BROWSER_PROJECT'))
 
 run {
     doFirst {
-        if (!sdk.present) throw new GradleException('Set unigineSdk or UNIGINE_SDK to a UNIGINE project directory, see README.md')
+        if (!sdk.present) throw new GradleException('Set unigineSdkBrowserProject or UNIGINE_SDK_BROWSER_PROJECT to a UNIGINE project directory, see README.md')
     }
     jvmArgs '--enable-native-access=ALL-UNNAMED'
     systemProperty 'unigine.bin', sdk.getOrElse('') + '/bin'
